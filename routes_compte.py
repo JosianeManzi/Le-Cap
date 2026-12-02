@@ -147,6 +147,8 @@ def page_detail_client(id_client):
 
 
 @bp_compte.route("/comptes/utilisateur")
+
+
 def page_utilisateur():
     id_utilisateur = session.get("id_utilisateur")
     if not id_utilisateur:

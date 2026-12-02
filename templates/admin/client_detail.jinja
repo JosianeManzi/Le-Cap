@@ -5,62 +5,79 @@
 {% block contenu %}
 <div class="page-inscription container">
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
         <div>
-            <h1 class="fw-bold mb-1">{{ client.prenom }} {{ client.nom }}</h1>
-            <p class="text-muted mb-0">{{ client.courriel }}</p>
-            <small class="text-muted">Inscrit le {{ client.date_creation.strftime('%Y-%m-%d') }}</small>
+            <h2 class="fw-bold mb-1">{{ client.prenom }} {{ client.nom }}</h2>
+            <p class="text-white small mb-0">{{ client.courriel }}</p>
+            <p class="text-white-50 small mb-0">Inscrit le {{ client.date_creation.strftime('%Y-%m-%d') }}</p>
         </div>
-        <a href="{{ url_for('compte.page_clients') }}" class="btn btn-outline-primary rounded-3">Retour aux clients</a>
+        <a href="{{ url_for('compte.page_clients') }}" class="btn btn-outline-primary btn-sm rounded-3">Retour aux clients</a>
     </div>
 
-    <div class="card border-0 shadow-lg rounded-4 mb-4">
-        <div class="card-body p-4">
-            <h4 class="fw-bold mb-3">🛏️ Séjours</h4>
+    <div class="row g-4">
 
-            {% for sejour in sejours %}
-            <div class="d-flex flex-wrap justify-content-between gap-2 py-3 border-bottom">
-                <span class="fw-semibold">Chambre {{ sejour.type_chambre }}</span>
-                <span class="text-muted">
-                    Du {{ sejour.date_arrivee }} au {{ sejour.date_depart }}
-                    · {{ sejour.nb_nuits }} nuit{{ 's' if sejour.nb_nuits > 1 }}
-                </span>
-            </div>
-            {% else %}
-            <p class="text-muted mb-0">Aucune réservation.</p>
-            {% endfor %}
-        </div>
-    </div>
+        <div class="col-12 col-lg-6">
+            <div class="card h-100 border-0 border-top border-3 border-primary shadow-lg rounded-4 p-4">
 
-    <div class="card border-0 shadow-lg rounded-4">
-        <div class="card-body p-4">
-            <h4 class="fw-bold mb-3">🍽️ Restauration</h4>
-
-            {% for commande in commandes %}
-            <div class="py-3 border-bottom">
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                    <span class="fw-semibold">
-                        Commande #{{ commande.id }} · {{ commande.date_commande.strftime('%Y-%m-%d %H:%M') }}
-                    </span>
-                    {% if commande.statut == 'payee' %}
-                    <span class="badge bg-success">Payée</span>
-                    {% else %}
-                    <span class="badge bg-warning text-dark">En attente</span>
-                    {% endif %}
+                <div class="d-flex align-items-center mb-3">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-25 text-primary p-2 me-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>
+                    </div>
+                    <h5 class="fw-bold mb-0 me-auto">Séjours</h5>
+                    <span class="badge rounded-pill text-bg-secondary">{{ sejours|length }}</span>
                 </div>
 
-                <ul class="mb-0 mt-2 text-muted">
-                    {% for plat in commande.plats %}
-                    <li>{{ plat.quantite }} × {{ plat.nom }}</li>
-                    {% endfor %}
-                </ul>
-            </div>
-            {% else %}
-            <p class="text-muted mb-0">Aucune commande.</p>
-            {% endfor %}
-        </div>
-    </div>
+                {% for sejour in sejours %}
+                <div class="border border-secondary rounded-3 p-3 mb-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-semibold">Chambre {{ sejour.type_chambre }}</div>
+                        <div class="small text-white-50">
+                            {{ sejour.date_arrivee.strftime('%Y-%m-%d') }} → {{ sejour.date_depart.strftime('%Y-%m-%d') }}
+                        </div>
+                    </div>
+                    <span class="badge rounded-pill text-bg-secondary">{{ sejour.nb_nuits }} nuit{{ 's' if sejour.nb_nuits > 1 }}</span>
+                </div>
+                {% else %}
+                <p class="text-white-50 small mb-0">Aucune réservation.</p>
+                {% endfor %}
 
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="card h-100 border-0 border-top border-3 border-primary shadow-lg rounded-4 p-4">
+
+                <div class="d-flex align-items-center mb-3">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-25 text-primary p-2 me-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                    </div>
+                    <h5 class="fw-bold mb-0 me-auto">Restauration</h5>
+                    <span class="badge rounded-pill text-bg-secondary">{{ commandes|length }}</span>
+                </div>
+
+                {% for commande in commandes %}
+                <div class="border border-secondary rounded-3 p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <div class="fw-semibold">Commande #{{ commande.id }}</div>
+                            <div class="small text-white-50">{{ commande.date_commande.strftime('%Y-%m-%d %H:%M') }}</div>
+                        </div>
+                        <span class="badge rounded-pill text-bg-secondary">{{ commande.statut }}</span>
+                    </div>
+                    <ul class="list-unstyled small text-white mb-0">
+                        {% for plat in commande.plats %}
+                        <li>{{ plat.quantite }} × {{ plat.nom }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% else %}
+                <p class="text-white-50 small mb-0">Aucune commande.</p>
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </div>
 </div>
 {% endblock %}
 

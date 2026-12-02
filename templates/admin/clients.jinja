@@ -1,36 +1,46 @@
 {% extends "base.jinja" %}
 
-{% block titre %}Clients - Le-Cap{% endblock %}
+{% block titre %}Nos clients - Le-Cap{% endblock %}
 
 {% block contenu %}
 <div class="page-inscription container">
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
         <div>
-            <h1 class="fw-bold mb-1">Nos clients</h1>
-            <p class="text-muted mb-0">Cliquez sur un nom pour voir son activité.</p>
+            <h2 class="fw-bold mb-1">Nos clients</h2>
+            <p class="text-white-50 small mb-0">Cliquez sur un nom pour voir son activité.</p>
         </div>
-        <a href="{{ url_for('compte.page_utilisateur') }}" class="btn btn-outline-primary rounded-3">Retour</a>
+        <a href="{{ url_for('compte.page_utilisateur') }}" class="btn btn-outline-primary btn-sm rounded-3">Retour</a>
     </div>
 
-    <div class="card border-0 shadow-lg rounded-4">
-        <div class="card-body p-4">
+    <div class="card border-0 shadow-lg rounded-4 p-4">
 
-            {% for client in clients %}
-            <div
-                class="d-flex flex-wrap justify-content-between align-items-center gap-2 py-3 {% if not loop.last %}border-bottom{% endif %}">
-                <a href="{{ url_for('compte.page_detail_client', id_client=client.id) }}"
-                    class="fw-semibold text-decoration-none">{{ client.prenom }} {{ client.nom }}</a>
-                <small class="text-muted">Inscrit le {{ client.date_creation.strftime('%Y-%m-%d') }}</small>
-                <span class="text-muted">{{ client.courriel }}</span>
+        <div class="row mx-0 pb-2 border-bottom border-2 border-primary text-uppercase fw-semibold text-primary d-none d-md-flex" style="font-size: 0.75rem;">
+            <div class="col-md-5">Client</div>
+            <div class="col-md-3">Inscrit le</div>
+            <div class="col-md-4 text-md-end">Courriel</div>
+        </div>
+
+        {% for client in clients %}
+        <div class="row mx-0 py-2 align-items-center border-bottom border-secondary">
+            <div class="col-12 col-md-5 mb-1 mb-md-0 d-flex align-items-center">
+<span class="badge rounded-pill bg-secondary text-dark me-3">{{ client.prenom[0]|upper }}{{ client.nom[0]|upper }}</span>                <a href="{{ url_for('compte.page_detail_client', id_client=client.id) }}"
+                   class="fw-semibold fs-6 text-decoration-none">
+                    {{ client.prenom }} {{ client.nom }}
+                </a>
             </div>
-            {% else %}
-            <p class="text-muted text-center mb-0">Aucun client inscrit pour le moment.</p>
-            {% endfor %}
-
+            <div class="col-6 col-md-3 small text-white">
+                {{ client.date_creation.strftime('%Y-%m-%d') }}
+            </div>
+            <div class="col-6 col-md-4 text-md-end small text-white">
+                {{ client.courriel }}
+            </div>
         </div>
-    </div>
+        {% else %}
+        <p class="text-center text-white-50 small mt-4 mb-0">Aucun client pour le moment.</p>
+        {% endfor %}
 
+    </div>
 </div>
 {% endblock %}
 

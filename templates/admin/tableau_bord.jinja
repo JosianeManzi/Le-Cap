@@ -5,70 +5,78 @@
 {% block contenu %}
 <div class="container py-5">
 
-    <div class="d-flex justify-content-end mb-3">
-        <a href="{{ url_for('compte.deconnexion') }}" class="btn btn-primary">Déconnexion</a>
+    <div class="d-flex justify-content-end mb-2">
+        <a href="{{ url_for('compte.deconnexion') }}" class="btn btn-outline-primary btn-sm rounded-3">Déconnexion</a>
     </div>
 
     <div class="mb-5 text-center">
-        <h1 class="fw-bold">Espace Administrateur</h1>
-        <p class="text-muted">Gérez les chambres, les réservations, le restaurant et les clients du Le-Cap</p>
+        <h2 class="fw-bold mb-1">Espace Administrateur</h2>
+        <p class="text-white-50 small mb-0">Gérez les chambres, les réservations, le restaurant et les clients du Le-Cap</p>
     </div>
 
     <div class="row g-4 justify-content-center">
 
         <div class="col-12 col-md-6 col-lg-3">
-            <div class="card border-0 shadow-lg rounded-4 h-100 text-center">
-                <div class="card-body p-4">
-                    <div class="fs-1 mb-3">🛏️</div>
-                    <h4 class="fw-bold">Chambres</h4>
-                    <p class="text-muted">Consulter, ajouter, modifier ou retirer des chambres</p>
-                    <div class="d-grid gap-2 mt-3">
+            <div class="card h-100 border-0 border-top border-3 border-primary shadow-lg rounded-4 text-center">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-25 text-primary p-3 mb-3 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>
+                    </div>
+                    <h5 class="fw-bold">Chambres</h5>
+                    <p class="text-white-50 small">Consulter, ajouter, modifier ou retirer des chambres</p>
+                    <div class="d-grid gap-2 mt-auto">
                         <a href="{{ url_for('chambres.page_admin_chambres') }}"
-                            class="btn btn-outline-primary rounded-3">Voir la liste</a>
+                            class="btn btn-outline-primary btn-sm rounded-3">Voir la liste</a>
                         <a href="{{ url_for('chambres.page_ajouter_chambre') }}"
-                            class="btn btn-primary rounded-3">Ajouter une chambre</a>
+                            class="btn btn-primary btn-sm rounded-3">Ajouter une chambre</a>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="col-12 col-md-6 col-lg-3">
-            <div class="card border-0 shadow-lg rounded-4 h-100 text-center">
-                <div class="card-body p-4">
-                    <div class="fs-1 mb-3">📋</div>
-                    <h4 class="fw-bold">Réservations</h4>
-                    <p class="text-muted">Suivre les réservations en cours</p>
-                    <div class="d-grid gap-2 mt-3">
+            <div class="card h-100 border-0 border-top border-3 border-primary shadow-lg rounded-4 text-center">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-25 text-primary p-3 mb-3 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+                    </div>
+                    <h5 class="fw-bold">Réservations</h5>
+                    <p class="text-white-50 small">Suivre les réservations en cours</p>
+                    <div class="d-grid gap-2 mt-auto">
                         <a href="{{ url_for('reservations.liste_reservations') }}"
-                            class="btn btn-outline-primary rounded-3">Voir les réservations</a>
+                            class="btn btn-outline-primary btn-sm rounded-3">Voir les réservations</a>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="col-12 col-md-6 col-lg-3">
-            <div class="card border-0 shadow-lg rounded-4 h-100 text-center">
-                <div class="card-body p-4">
-                    <div class="fs-1 mb-3">🍽️</div>
-                    <h4 class="fw-bold">Restauration</h4>
-                    <p class="text-muted">Ajouter ou retirer des plats du menu</p>
-                    <div class="d-grid gap-2 mt-3">
+            <div class="card h-100 border-0 border-top border-3 border-primary shadow-lg rounded-4 text-center">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-25 text-primary p-3 mb-3 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                    </div>
+                    <h5 class="fw-bold">Restauration</h5>
+                    <p class="text-white-50 small">Ajouter, modifier ou retirer des plats du menu</p>
+                    <div class="d-grid gap-2 mt-auto">
                         <a href="{{ url_for('restauration.page_admin_menu') }}"
-                            class="btn btn-outline-primary rounded-3">Gérer le menu</a>
+                            class="btn btn-outline-primary btn-sm rounded-3">Gérer le menu</a>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="col-12 col-md-6 col-lg-3">
-            <div class="card border-0 shadow-lg rounded-4 h-100 text-center">
-                <div class="card-body p-4">
-                    <div class="fs-1 mb-3">👥</div>
-                    <h4 class="fw-bold">Clients</h4>
-                    <p class="text-muted">Consulter la liste des clients</p>
-                    <div class="d-grid gap-2 mt-3">
-                        <a href="{{ url_for('compte.page_clients') }}" class="btn btn-outline-primary rounded-3">Voir
-                            les clients</a>
+            <div class="card h-100 border-0 border-top border-3 border-primary shadow-lg rounded-4 text-center">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-25 text-primary p-3 mb-3 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h5 class="fw-bold">Clients</h5>
+                    <p class="text-white-50 small">Consulter la liste des clients et leur activité</p>
+                    <div class="d-grid gap-2 mt-auto">
+                        <a href="{{ url_for('compte.page_clients') }}"
+                            class="btn btn-outline-primary btn-sm rounded-3">Voir les clients</a>
                     </div>
                 </div>
             </div>
