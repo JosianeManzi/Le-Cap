@@ -17,9 +17,9 @@
                             <label for="type_chambre" class="form-label fw-semibold">Type de chambre</label>
                             <select class="form-select form-select-lg" id="type_chambre" name="type_chambre">
                                 <option value="" selected disabled>Choisir un type...</option>
-                                <option value="Standard">Standard</option>
-                                <option value="Suite">Suite</option>
-                                <option value="Luxueux">Luxueux</option>
+                                {% for type in types %}
+                                <option value="{{ type }}">{{ type }}</option>
+                                {% endfor %}
                             </select>
                             <div id="erreur-type" class="text-danger small"></div>
                         </div>

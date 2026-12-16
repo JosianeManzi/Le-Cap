@@ -6,7 +6,7 @@ import uuid
 import re
 
 REGEX_INTERDIT = re.compile(r"[<>]")
-TYPES_CHAMBRE = ("Standard", "Suite", "Luxueux")
+TYPES_CHAMBRE = ("Simple", "Standard", "Suite", "Luxueux")
 EXTENSIONS_IMAGE = {"jpg", "jpeg", "png", "webp", "gif"}
 
 bp_chambres = Blueprint("chambres", __name__)
@@ -15,11 +15,13 @@ bp_chambres = Blueprint("chambres", __name__)
 
 @bp_chambres.route("/ajouter", methods=["GET"])
 def page_ajouter_chambre():
-    return render_template("chambres/ajouter.jinja")
+    admin_requis()
+    return render_template("chambres/ajouter.jinja", types=TYPES_CHAMBRE)
 
 
 @bp_chambres.route("/ajouter_chambre", methods=["POST"])
 def ajouter_chambre():
+    admin_requis()
     type_chambre = request.form.get("type_chambre", "").strip()
     description = request.form.get("description", "").strip()
     prix_nuit = request.form.get("prix_nuit", "").strip()

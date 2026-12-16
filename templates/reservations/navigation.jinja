@@ -36,9 +36,9 @@
                 <div class="pill d-flex align-items-center px-3 py-2">
                     <select name="type_chambre"class="form-select bg-dark form-control select-type">
                         <option value="">Tous les types</option>
-                        <option value="Simple">Simple</option>
-                        <option value="Suite">Suite</option>
-                        <option value="Luxueux">Luxueux</option>
+                        {% for type in types %}
+                        <option value="{{ type }}" {% if type == type_chambre %}selected{% endif %}>{{ type }}</option>
+                        {% endfor %}
                     </select>
                 </div>
             </div>
@@ -52,7 +52,7 @@
 
     {% with messages = get_flashed_messages(with_categories=true) %}
     {% for categorie, message in messages %}
-    <div class="text-danger text-center mt-4">{{ message }}</div>
+    <div class="text-danger small text-center mt-4">{{ message }}</div>
     {% endfor %}
     {% endwith %}
 </div>

@@ -226,6 +226,25 @@ def obtenir_chambre(conn, id_chambre):
         return curseur.fetchone()
 
 
+def obtenir_chambre_verrouillee(conn, id_chambre):
+    """Retourne la chambre et la bloque jusqu'à la fin de la transaction,
+    pour que deux clients ne puissent pas la réserver en même temps"""
+    with conn.get_curseur() as curseur:
+        curseur.execute("SELECT * FROM chambres WHERE id = %s FOR UPDATE", (id_chambre,))
+        return curseur.fetchone()
+
+
+def chambre_est_libre(conn, id_chambre, arrivee, depart, id_reservation=0):
+    """Retourne True si aucune autre réservation de la chambre ne chevauche ces dates"""
+    with conn.get_curseur() as curseur:
+        curseur.execute(
+            """SELECT id FROM reservations WHERE chambre_id = %s AND id != %s
+               AND date_arrivee < %s AND date_depart > %s FOR UPDATE""",
+            (id_chambre, id_reservation, depart, arrivee)
+        )
+        return len(curseur.fetchall()) == 0
+
+
 def modifier_chambre(conn, id_chambre, type_chambre, description, prix_nuit,
                      nb_personnes, disponible, image=None):
     """Met à jour la chambre. L'image n'est changée que si une nouvelle est fournie."""
@@ -358,14 +377,14 @@ def chambre_est_reservee(conn, id_chambre):
         )
         return curseur.fetchone()["nb"] > 0
 
-def recuperer_type_chambre(conn, type_chambre, arrivee, depart, id_reservation):
+def recuperer_type_chambre(conn, type_chambre, arrivee, depart, id_reservation, nb_personnes=1):
     with conn.get_curseur() as curseur:
         curseur.execute(
             """SELECT * FROM chambres WHERE (%s = '' OR type_chambre = %s)
-               AND disponible = 1 AND NOT EXISTS (SELECT 1 FROM reservations WHERE reservations.chambre_id = chambres.id
+               AND disponible = 1 AND nb_personnes >= %s AND NOT EXISTS (SELECT 1 FROM reservations WHERE reservations.chambre_id = chambres.id
                AND reservations.id != %s AND reservations.date_arrivee < %s AND reservations.date_depart > %s )
                ORDER BY prix_nuit""",
-            (type_chambre, type_chambre, id_reservation, depart, arrivee)
+            (type_chambre, type_chambre, nb_personnes, id_reservation, depart, arrivee)
         )
         return curseur.fetchall()
 

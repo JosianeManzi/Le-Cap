@@ -127,7 +127,6 @@ def commander():
         reservations = bd.obtenir_reservations_utilisateur(conn, id_utilisateur)
 
         if not reservations:
-            flash("Vous devez avoir une réservation pour commander des repas.", "danger")
             return redirect(url_for("restauration.page_panier"))
 
         id_reservation = None
