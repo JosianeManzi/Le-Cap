@@ -16,7 +16,7 @@
     </div>
     {% with messages = get_flashed_messages(with_categories=true) %}
     {% for niveau, message in messages %}
-    <div class="text-danger m-3">{{ message }}</div>
+    <div class="text-danger small m-3">{{ message }}</div>
     {% endfor %}
     {% endwith %}
     {% if chambres %}

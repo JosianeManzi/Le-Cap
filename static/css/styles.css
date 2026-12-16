@@ -133,3 +133,15 @@ footer {
         width: 100%;
     }
 }
+
+.alert-danger {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: #d33682;
+    font-size: 0.875em;
+}
+
+.alert-danger .btn-close {
+    display: none;
+}

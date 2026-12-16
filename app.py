@@ -27,5 +27,21 @@ def accueil():
 def nous_joindre():
     return render_template("nous_joindre.jinja")
 
+ERREURS = {
+    400: ("Requête invalide", "La demande envoyée n'a pas pu être comprise. Vérifiez les informations et réessayez."),
+    401: ("Connexion requise", "Vous devez être connecté pour accéder à cette page."),
+    403: ("Accès refusé", "Vous n'avez pas la permission d'accéder à cette page."),
+    404: ("Page introuvable", "La page que vous cherchez n'existe pas ou a été déplacée."),
+    405: ("Action non permise", "Cette page ne peut pas être ouverte de cette façon."),
+    500: ("Erreur du serveur", "Un problème est survenu de notre côté. Veuillez réessayer plus tard."),
+}
+
+def page_erreur(erreur):
+    titre, message = ERREURS[erreur.code]
+    return render_template("erreur.jinja", code=erreur.code, titre=titre, message=message), erreur.code
+
+for code_erreur in ERREURS:
+    app.register_error_handler(code_erreur, page_erreur)
+
 if __name__ == "__main__":
     app.run(debug=True)

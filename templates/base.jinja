@@ -27,7 +27,7 @@
                             href="{{ url_for('accueil') }}">Accueil</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark lien-nav {% if request.path.startswith('/chambres') or request.path.startswith('/reservations') %}actif{% endif %}"
+                        <a class="nav-link text-dark lien-nav {% if request.path.startswith('/chambres') %}actif{% endif %}"
                             href="{{ url_for('chambres.page_liste_chambres') }}">Chambres</a>
                     </li>
                     <li class="nav-item">

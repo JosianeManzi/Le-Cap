@@ -1,15 +1,31 @@
 from flask import Blueprint, render_template, request, redirect, url_for,flash, session, abort
 import bd
 from datetime import date
+from routes_chambres import TYPES_CHAMBRE
 
 bp_reservations = Blueprint("reservations", __name__)
+
+
+def erreur_chambre(conn, id_chambre, arrivee, depart, clients, id_reservation=0):
+    """Retourne un message d'erreur si la chambre ne peut pas être réservée, ou None si tout est correct."""
+    chambre = bd.obtenir_chambre_verrouillee(conn, id_chambre)
+    if not chambre or not chambre["disponible"]:
+        return "Cette chambre n'est pas disponible."
+    if clients > chambre["nb_personnes"]:
+        return "Cette chambre est trop petite pour le nombre de clients."
+    if not bd.chambre_est_libre(conn, id_chambre, arrivee, depart, id_reservation):
+        return "Cette chambre est déjà réservée à ces dates."
+    return None
+
 
 @bp_reservations.route("/reserver")
 def reserver():
     arrivee = request.args.get("arrivee", "")
     depart = request.args.get("depart", "")
     clients = request.args.get("clients", 1,type=int)
-    return render_template("reservations/navigation.jinja", arrivee=arrivee, depart=depart, clients=clients)
+    type_chambre = request.args.get("type_chambre", "")
+    return render_template("reservations/navigation.jinja", arrivee=arrivee, depart=depart, clients=clients,
+                           type_chambre=type_chambre, types=TYPES_CHAMBRE)
 
 
 @bp_reservations.route("/chambres", methods=["GET", "POST"])
@@ -21,7 +37,8 @@ def liste():
 
     def retour(message):
         flash(message, "erreur")
-        return redirect(url_for("reservations.reserver", arrivee=arrivee, depart=depart, clients=clients))
+        return redirect(url_for("reservations.reserver", arrivee=arrivee, depart=depart,
+                                clients=clients, type_chambre=type_chambre))
 
     if not arrivee or not depart:
         return retour("Choisissez vos dates d'arrivée et de départ.")
@@ -60,11 +77,34 @@ def reservations():
         return redirect(url_for("reservations.liste", arrivee=arrivee, depart=depart,
                                 clients=clients, type_chambre=type_chambre))
 
+    def retour(message):
+        flash(message, "erreur")
+        return redirect(url_for("reservations.reserver", arrivee=arrivee, depart=depart,
+                                clients=clients, type_chambre=type_chambre))
+
+    try:
+        date_arrivee = date.fromisoformat(arrivee)
+        date_depart = date.fromisoformat(depart)
+    except ValueError:
+        return retour("Les dates d'arrivée et de départ sont invalides.")
+
+    if date_arrivee < date.today():
+        return retour("La date d'arrivée ne peut pas être dans le passé.")
+    if date_depart <= date_arrivee:
+        return retour("La date de départ doit être après la date d'arrivée.")
+    if clients < 1:
+        return retour("Le nombre de clients doit être d'au moins 1.")
+
     try:
         with bd.creer_connexion() as conn:
-            bd.ajouter_reservation(conn, session["id_utilisateur"], id_chambre, arrivee, depart)
+            erreur = erreur_chambre(conn, id_chambre, date_arrivee, date_depart, clients)
+            if not erreur:
+                bd.ajouter_reservation(conn, session["id_utilisateur"], id_chambre, date_arrivee, date_depart)
     except Exception:
-        return redirect(url_for("reservations.reserver", arrivee=arrivee, depart=depart, clients=clients))
+        return retour("Erreur serveur.")
+
+    if erreur:
+        return retour(erreur)
 
     return redirect(url_for("compte.page_utilisateur"))
 
@@ -107,20 +147,19 @@ def page_modifier_reservation(id_reservation):
         if not reservation or reservation["utilisateur_id"] != session["id_utilisateur"]:
             abort(404)
 
-        chambres = bd.recuperer_type_chambre(conn, type_chambre, reservation["date_arrivee"], reservation["date_depart"], id_reservation)
+        # Le nombre de clients n'est pas enregistré : on se base sur la capacité de la chambre actuelle
+        clients = reservation["nb_personnes"]
+        chambres = bd.recuperer_type_chambre(conn, type_chambre, reservation["date_arrivee"], reservation["date_depart"], id_reservation, clients)
 
         if request.method == "POST":
             id_chambre = request.form.get("chambre_id", type=int)
-            chambres_libres = bd.recuperer_type_chambre( conn, "", reservation["date_arrivee"], reservation["date_depart"], id_reservation )
+            erreur = erreur_chambre(conn, id_chambre, reservation["date_arrivee"], reservation["date_depart"], clients, id_reservation)
+            if erreur:
+                flash(erreur, "danger")
+                return redirect(url_for("reservations.page_modifier_reservation", id_reservation=id_reservation))
 
-            chambre_est_libre = False
-            for chambre in chambres_libres:
-                if chambre["id"] == id_chambre:
-                    chambre_est_libre = True
+            bd.modifier_chambre_reservation(conn, id_reservation, id_chambre)
+            flash("Réservation modifiée.", "success")
+            return redirect(url_for("compte.page_utilisateur"))
 
-            if chambre_est_libre:
-                bd.modifier_chambre_reservation(conn, id_reservation, id_chambre)
-                flash("Réservation modifiée.", "success")
-                return redirect(url_for("compte.page_utilisateur"))
-
-    return render_template("reservations/modifier_reservation.jinja", reservation=reservation, chambres=chambres, type_chambre=type_chambre)
+    return render_template("reservations/modifier_reservation.jinja", reservation=reservation, chambres=chambres, type_chambre=type_chambre, types=TYPES_CHAMBRE)

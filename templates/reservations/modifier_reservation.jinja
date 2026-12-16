@@ -13,18 +13,19 @@
         </p>
     </div>
 
+    {% for niveau, message in get_flashed_messages(with_categories=true) %}
+    <div class="alert alert-{{ niveau }}">{{ message }}</div>
+    {% endfor %}
+
     <form method="get" action="{{ url_for('reservations.page_modifier_reservation', id_reservation=reservation.id) }}"
         class="row justify-content-center mb-5">
         <div class="col-12 col-md-6 col-lg-4">
             <div class="input-group input-group-lg">
                 <select class="form-select bg-dark text-white border-secondary" name="type_chambre">
                     <option class="bg-dark text-white" value="">Tous les types</option>
-                    <option class="bg-dark text-white" value="Simple" {% if type_chambre=='Simple' %}selected{% endif
-                        %}>Simple</option>
-                    <option class="bg-dark text-white" value="Suite" {% if type_chambre=='Suite' %}selected{% endif %}>
-                        Suite</option>
-                    <option class="bg-dark text-white" value="Luxueux" {% if type_chambre=='Luxueux' %}selected{% endif
-                        %}>Luxueux</option>
+                    {% for type in types %}
+                    <option class="bg-dark text-white" value="{{ type }}" {% if type == type_chambre %}selected{% endif %}>{{ type }}</option>
+                    {% endfor %}
                 </select>
                 <button type="submit" class="btn btn-primary">Filtrer</button>
             </div>
