@@ -115,6 +115,7 @@ def commander():
         return redirect(url_for("restauration.page_panier"))
 
 
+
     panier = session.get("panier", {})
     if not panier:
         return redirect(url_for("restauration.page_panier"))

@@ -7,11 +7,13 @@
 
     <h1 class="fw-bold text-center mb-5">Mon panier</h1>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
+<div class="container text-center">
+        {% with messages = get_flashed_messages(with_categories=true) %}
     {% for niveau, message in messages %}
-    <div class="alert alert-{{ niveau }}">{{ message }}</div>
+    <div class="alert text-danger">{{ message }}</div>
     {% endfor %}
     {% endwith %}
+</div>
 
     {% if lignes %}
     <div class="row justify-content-center">

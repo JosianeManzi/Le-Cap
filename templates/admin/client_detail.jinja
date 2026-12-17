@@ -62,7 +62,6 @@
                             <div class="fw-semibold">Commande #{{ commande.id }}</div>
                             <div class="small text-white-50">{{ commande.date_commande.strftime('%Y-%m-%d %H:%M') }}</div>
                         </div>
-                        <span class="badge rounded-pill text-bg-secondary">{{ commande.statut }}</span>
                     </div>
                     <ul class="list-unstyled small text-white mb-0">
                         {% for plat in commande.plats %}
